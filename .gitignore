@@ -1,0 +1,33 @@
+# ROS 2 workspace
+build/
+install/
+log/
+
+# VS Code
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# YOLO
+runs/
+wandb/
+*.cache
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+

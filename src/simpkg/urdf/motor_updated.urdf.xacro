@@ -1,0 +1,287 @@
+<?xml version="1.0"?>
+
+<robot name="electric_motor" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Materials -->
+    <material name="motor_grey">
+        <color rgba="0.65 0.68 0.72 1.0"/>
+    </material>
+
+    <material name="motor_dark">
+        <color rgba="0.30 0.33 0.37 1.0"/>
+    </material>
+
+    <!--
+      All meshes retain their original CAD assembly coordinates.
+      CAD dimensions are in mm, converted to metres using scale.
+    -->
+
+    <!-- Reusable component macro -->
+    <xacro:macro name="motor_component"
+                 params="link_name mesh_file material">
+
+        <link name="${link_name}">
+            <visual>
+                <geometry>
+                    <mesh filename="package://simpkg/meshes/${mesh_file}"
+                          scale="0.001 0.001 0.001"/>
+                </geometry>
+
+                <material name="${material}"/>
+            </visual>
+        </link>
+
+        <joint name="${link_name}_fixed_joint" type="fixed">
+            <parent link="motor_housing"/>
+            <child link="${link_name}"/>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+        </joint>
+
+    </xacro:macro>
+
+
+    <!-- ====================================== -->
+    <!-- MAIN MOTOR HOUSING - ROOT LINK         -->
+    <!-- PART19                                  -->
+    <!-- ====================================== -->
+
+    <link name="motor_housing">
+        <visual>
+            <geometry>
+                <mesh filename="package://simpkg/meshes/motor_housing.stl"
+                      scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="motor_grey"/>
+        </visual>
+    </link>
+
+
+    <!-- ====================================== -->
+    <!-- SIX PREVIOUSLY EXPORTED COMPONENTS     -->
+    <!-- ====================================== -->
+
+    <!-- PART1: Motor shaft -->
+    <xacro:motor_component
+        link_name="motor_shaft"
+        mesh_file="motor_shaft.stl"
+        material="motor_dark"/>
+
+    <!-- PART7: Terminal box -->
+    <xacro:motor_component
+        link_name="terminal_box"
+        mesh_file="terminal_box.stl"
+        material="motor_grey"/>
+
+    <!-- PART10: Rear-end component -->
+    <xacro:motor_component
+        link_name="rear_end_shield"
+        mesh_file="rear_end_shield.stl"
+        material="motor_grey"/>
+
+    <!-- PART11: Front flange -->
+    <xacro:motor_component
+        link_name="front_flange"
+        mesh_file="front_flange.stl"
+        material="motor_grey"/>
+
+    <!-- PART14: Rear cover -->
+    <xacro:motor_component
+        link_name="rear_cover"
+        mesh_file="rear_cover.stl"
+        material="motor_grey"/>
+
+
+    <!-- ====================================== -->
+    <!-- REMAINING FIFTEEN COMPONENTS           -->
+    <!-- ====================================== -->
+
+    <xacro:motor_component link_name="part_3"
+        mesh_file="0ZYZ_PART3.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_4"
+        mesh_file="0ZYZ_PART4.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_6"
+        mesh_file="0ZYZ_PART6.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_8"
+        mesh_file="0ZYZ_PART8.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_9"
+        mesh_file="0ZYZ_PART9.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_12"
+        mesh_file="0ZYZ_PART12.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_13"
+        mesh_file="0ZYZ_PART13.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_15"
+        mesh_file="0ZYZ_PART15.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_17"
+        mesh_file="0ZYZ_PART17.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_18"
+        mesh_file="0ZYZ_PART18.stl" material="motor_grey"/>
+
+    <xacro:motor_component link_name="part_20"
+        mesh_file="0ZYZ_PART20.stl" material="motor_grey"/>
+
+    <!-- ====================================== -->
+    <!-- INDEPENDENT SCREWS                     -->
+    <!-- ====================================== -->
+
+    <link name="screw_2_carrier"/>
+
+    <joint name="screw_2_prismatic" type="prismatic">
+        <parent link="motor_housing"/>
+        <child link="screw_2_carrier"/>
+
+        <origin xyz="0.0142 0.08975 -0.0325"
+                rpy="0 0 0"/>
+
+        <axis xyz="0 1 0"/>
+
+        <limit lower="0" upper="0.005"
+            effort="20" velocity="0.01"/>
+    </joint>
+
+    <link name="screw_2">
+        <visual>
+            <origin xyz="-0.0142 -0.08975 0.0325"
+                    rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://simpkg/meshes/0ZYZ_PART2.stl"
+                    scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="motor_dark"/>
+        </visual>
+    </link>
+
+    <joint name="screw_2_revolute" type="continuous">
+        <parent link="screw_2_carrier"/>
+        <child link="screw_2"/>
+
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+
+        <limit effort="5" velocity="10"/>
+    </joint>
+
+
+    <link name="screw_5_carrier"/>
+
+    <joint name="screw_5_prismatic" type="prismatic">
+        <parent link="motor_housing"/>
+        <child link="screw_5_carrier"/>
+
+        <origin xyz="-0.0568 0.08975 0.0325"
+                rpy="0 0 0"/>
+
+        <axis xyz="0 1 0"/>
+
+        <limit lower="0" upper="0.005"
+            effort="20" velocity="0.01"/>
+    </joint>
+
+    <link name="screw_5">
+        <visual>
+            <origin xyz="0.0568 -0.08975 -0.0325"
+                    rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://simpkg/meshes/0ZYZ_PART5.stl"
+                    scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="motor_dark"/>
+        </visual>
+    </link>
+
+    <joint name="screw_5_revolute" type="continuous">
+        <parent link="screw_5_carrier"/>
+        <child link="screw_5"/>
+
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+
+        <limit effort="5" velocity="10"/>
+    </joint>
+
+
+    <link name="screw_16_carrier"/>
+
+    <joint name="screw_16_prismatic" type="prismatic">
+        <parent link="motor_housing"/>
+        <child link="screw_16_carrier"/>
+
+        <origin xyz="0.0142 0.08975 0.0325"
+                rpy="0 0 0"/>
+
+        <axis xyz="0 1 0"/>
+
+        <limit lower="0" upper="0.005"
+            effort="20" velocity="0.01"/>
+    </joint>
+
+    <link name="screw_16">
+        <visual>
+            <origin xyz="-0.0142 -0.08975 -0.0325"
+                    rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://simpkg/meshes/0ZYZ_PART16.stl"
+                    scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="motor_dark"/>
+        </visual>
+    </link>
+
+    <joint name="screw_16_revolute" type="continuous">
+        <parent link="screw_16_carrier"/>
+        <child link="screw_16"/>
+
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+
+        <limit effort="5" velocity="10"/>
+    </joint>
+
+
+    <!-- PART21 -->
+    <link name="screw_21_carrier"/>
+
+    <joint name="screw_21_prismatic" type="prismatic">
+        <parent link="motor_housing"/>
+        <child link="screw_21_carrier"/>
+
+        <origin xyz="-0.0568 0.08975 -0.0325"
+                rpy="0 0 0"/>
+
+        <axis xyz="0 1 0"/>
+
+        <limit lower="0" upper="0.005"
+            effort="20" velocity="0.01"/>
+    </joint>
+
+    <link name="screw_21">
+        <visual>
+            <origin xyz="0.0568 -0.08975 0.0325"
+                    rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://simpkg/meshes/0ZYZ_PART21.stl"
+                    scale="0.001 0.001 0.001"/>
+            </geometry>
+            <material name="motor_dark"/>
+        </visual>
+    </link>
+
+    <joint name="screw_21_revolute" type="continuous">
+        <parent link="screw_21_carrier"/>
+        <child link="screw_21"/>
+
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <axis xyz="0 1 0"/>
+
+        <limit effort="5" velocity="10"/>
+    </joint>
+
+</robot>

@@ -1,0 +1,12 @@
+train: /home/atharva/ctrlart/src/bolt.v3i.yolov5pytorch/train/images
+val: /home/atharva/ctrlart/src/bolt.v3i.yolov5pytorch/valid/images
+test: /home/atharva/ctrlart/src/bolt.v3i.yolov5pytorch/test/images
+nc: 1
+names: ['bolt']
+
+roboflow:
+  workspace: uic
+  project: bolt-kofvb
+  version: 3
+  license: Public Domain
+  url: https://universe.roboflow.com/uic/bolt-kofvb/dataset/3
